@@ -146,6 +146,7 @@ main, .nav { position: relative; z-index: 1; }
 .big-btn { font-size: clamp(18px, 2.6vw, 40px); max-width: 100%; font-weight: 700; letter-spacing: -.03em; padding: 18px 28px; background: var(--paper); color: var(--ink);
   border: 1.5px solid var(--paper); display: inline-flex; gap: 40px; transition: transform .6s var(--ease), background .4s, color .4s; }
 .big-btn:hover { transform: translateY(-4px); }
+.big-btn.copied { background: #fff; }
 .big-btn.ghost { background: transparent; color: var(--paper); }
 .big-btn.ghost:hover { background: var(--paper); color: var(--ink); }
 

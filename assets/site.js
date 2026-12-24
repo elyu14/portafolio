@@ -450,8 +450,10 @@ addEventListener("pointermove", (e) => {
 });
 (function loop() { cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); })();
 
-const fmt = () => new Date().toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour12: false });
-setInterval(() => { $("#clock").textContent = "CDMX " + fmt(); $("#clock2").textContent = "HORA LOCAL " + fmt(); }, 1000);
+// Reloj: el de arriba es mi hora (CDMX); el de contacto, la hora de quien visita.
+const hora = (tz) => new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", ...(tz ? { timeZone: tz } : {}) }).format(new Date());
+const tick2 = () => { $("#clock").textContent = "CDMX " + hora("America/Mexico_City"); $("#clock2").textContent = "TU HORA " + hora(); };
+tick2(); setInterval(tick2, 1000);
 $("#year").textContent = new Date().getFullYear();
 
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.15 });
@@ -578,5 +580,21 @@ const pager = new IntersectionObserver((es) => es.forEach((x) => {
 snaps.forEach((s) => pager.observe(s));
 
 const u = ["04", "elyu1"].join(""), dom = ["gmail", "com"].join(".");
-$("#mailBtn").href = "mailto:" + u + "@" + dom;
-$("#mailTxt").textContent = u + "@" + dom;
+const correo = u + "@" + dom, mailBtn = $("#mailBtn"), mailTxt = $("#mailTxt");
+mailBtn.href = "mailto:" + correo;
+mailTxt.textContent = correo;
+mailBtn.dataset.cursor = "COPIAR";
+let copyT;
+mailBtn.addEventListener("click", async (e) => {
+  e.preventDefault();
+  let ok = false;
+  try { await navigator.clipboard.writeText(correo); ok = true; } catch {
+    const ta = Object.assign(document.createElement("textarea"), { value: correo });
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch {} ta.remove();
+  }
+  mailTxt.textContent = ok ? "¡Correo copiado! ✓" : correo;
+  mailBtn.classList.toggle("copied", ok);
+  clearTimeout(copyT);
+  copyT = setTimeout(() => { mailTxt.textContent = correo; mailBtn.classList.remove("copied"); }, 2200);
+});
