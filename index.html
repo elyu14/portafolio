@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>elyu14 — Construyo cosas que funcionan</title>
+<meta name="description" content="Portafolio: sitios web, sistemas internos, automatizaciones y ciberseguridad.">
+<meta property="og:title" content="elyu14 — Construyo cosas que funcionan">
+<meta property="og:description" content="Sitios web, sistemas internos, automatizaciones y ciberseguridad.">
+<meta property="og:image" content="assets/banner.png">
+<meta name="theme-color" content="#EFEBE3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "d3-delaunay": "https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/+esm"
+} }
+</script>
+</head>
+<body>
+
+<!-- Pantalla de arranque: al terminar se rompe en cristales -->
+<div id="boot" class="boot">
+  <div class="boot-top mono"><span>ELYU14 / PORTAFOLIO</span><span>SISTEMA v2.6</span></div>
+  <div class="boot-count"><span id="bootNum">000</span><small>%</small></div>
+  <div class="boot-bar"><i id="bootBar"></i></div>
+  <div class="boot-log mono" id="bootLog"></div>
+</div>
+
+<canvas id="gl"></canvas>
+<div class="pager mono" aria-hidden="true"><span id="pgNum">01</span><i><b id="pgBar"></b></i><span id="pgTot">09</span><em id="pgName">Inicio</em></div>
+<div class="cursor" id="cursor"><i></i><span class="mono" id="cursorLabel"></span></div>
+
+<header class="nav mono">
+  <a href="#top" class="nav-cell"><b>■</b> ELYU14</a>
+  <span class="nav-cell hide-sm">PORTAFOLIO / 2026</span>
+  <span class="nav-cell hide-sm"><i class="blink"></i> DISPONIBLE PARA PROYECTOS</span>
+  <span class="nav-cell right" id="clock">MX 00:00:00</span>
+</header>
+
+<main id="top">
+  <section class="hero snap" data-name="Inicio">
+    <div class="hero-main">
+      <div class="hero-left">
+        <h1 class="hero-title fit" id="heroTitle" data-max="230" data-maxh="2.8">
+          <span class="line"><span>Construyo</span></span>
+          <span class="line"><span>cosas que</span></span>
+          <span class="line"><span>funcionan<em>.</em></span></span>
+        </h1>
+      </div>
+      <div class="crystal-slot" id="crystalSlot" data-cursor="ROMPER">
+        <span class="slot-label mono">FIG. 01 — CRISTAL / CLIC PARA ROMPER</span>
+        <span class="slot-label bottom mono" id="breaks">ROTURAS: 000</span>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-lead reveal">Del firmware de un cohete a la tienda interna de una empresa. Diseño, código y seguridad en una sola persona.</p>
+      <div class="hero-grid mono reveal">
+        <div><b>01</b>Sitios web</div>
+        <div><b>02</b>Sistemas internos</div>
+        <div><b>03</b>Automatización</div>
+        <div><b>04</b>Ciberseguridad</div>
+      </div>
+    </div>
+    <div class="marquee mono" aria-hidden="true">
+    <div class="marquee-track">
+      <span>NEXT.JS ✦ TYPESCRIPT ✦ THREE.JS ✦ PHP ✦ POSTGRESQL ✦ PYTHON ✦ C++ EMBEBIDO ✦ LORA 433 MHZ ✦ SUPABASE ✦ ENTRA ID ✦ POWER AUTOMATE ✦ CLAUDE ✦ OLLAMA ✦ MITRE ATT&amp;CK ✦&nbsp;</span>
+      <span>NEXT.JS ✦ TYPESCRIPT ✦ THREE.JS ✦ PHP ✦ POSTGRESQL ✦ PYTHON ✦ C++ EMBEBIDO ✦ LORA 433 MHZ ✦ SUPABASE ✦ ENTRA ID ✦ POWER AUTOMATE ✦ CLAUDE ✦ OLLAMA ✦ MITRE ATT&amp;CK ✦&nbsp;</span>
+    </div>
+  </div>
+
+  </section>
+
+  <div id="work"></div>
+
+  <section class="about snap" data-name="Método">
+    <div class="about-num mono reveal">( MÉTODO )</div>
+    <div class="about-body">
+      <p class="about-big reveal">No hago demos bonitos que se caen. Hago sistemas que <u>vuelan</u>, <u>cobran</u> y <u>se defienden</u>, y que además se ven bien.</p>
+      <div class="steps">
+        <div class="step reveal"><span class="mono">01 / ENTENDER</span><p>Qué duele hoy, quién lo usa y qué tiene que pasar para decir «ya quedó».</p></div>
+        <div class="step reveal"><span class="mono">02 / CONSTRUIR</span><p>Entregas cortas que puedes probar desde la primera semana.</p></div>
+        <div class="step reveal"><span class="mono">03 / PROBAR EN SERIO</span><p>Con datos reales, sin internet, con errores a propósito. Si algo se rompe, que sea antes.</p></div>
+        <div class="step reveal"><span class="mono">04 / ENTREGAR</span><p>Documentado, seguro y fácil de mantener por quien venga después.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact snap" id="contacto" data-name="Contacto">
+    <div class="mono contact-top"><span>( CONTACTO )</span><span id="clock2">—</span></div>
+    <h2 class="contact-title"><span class="line"><span>Hablemos<em>.</em></span></span></h2>
+    <div class="contact-links">
+      <a class="big-btn" id="mailBtn" href="#contacto" data-cursor="ESCRIBIR"><span id="mailTxt">Correo</span> <span>↗</span></a>
+      <a class="big-btn ghost" href="https://github.com/elyu14" target="_blank" rel="noopener" data-cursor="IR">GitHub <span>↗</span></a>
+    </div>
+    <div class="mono contact-bottom"><span>© <span id="year"></span> ELYU14</span><span>HECHO A MANO · THREE.JS · SIN PLANTILLAS</span></div>
+  </footer>
+</main>
+
+<!-- Carga entre la tarjeta rota y el proyecto -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="mono loader-top"><span id="loaderIdx">01</span><span>CARGANDO PROYECTO</span></div>
+  <div class="loader-name" id="loaderName">—</div>
+  <div class="loader-count"><span id="loaderNum">000</span></div>
+  <div class="boot-bar"><i id="loaderBar"></i></div>
+  <div class="boot-log mono" id="loaderLog"></div>
+</div>
+
+<!-- Detalle del proyecto -->
+<div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="detail-bar mono">
+    <span id="dIdx">01 / 05</span>
+    <button class="close" id="dClose" data-cursor="ROMPER">CERRAR ✕</button>
+  </div>
+  <div class="detail-inner" id="dInner"></div>
+</div>
+
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>
